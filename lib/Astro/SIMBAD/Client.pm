@@ -12,9 +12,19 @@ Astro::SIMBAD::Client - Fetch astronomical data from SIMBAD 4.
 
 As of release 0.027_01 the SOAP interface is deprecated. The University
 of Strasbourg has announced at
-L<https://cds.unistra.fr/resources.gml?id=soap> that this
+C<https://cds.unistra.fr/resources.gml?id=soap> that this
 interface will not be maintained after April 1 2014, and that 
 B<this interface will be stopped on December 31 2018>.
+
+As of November 155 2026 the SOAP stuff is still non-functional, and even
+the above documentation link is 404. Since the queries do not work
+anyway I will make them fatal in the first release after May 15 2027,
+and remove all SOAP code six months after that. The C<query()> interface
+and friends B<may> remain simply because I find the interface more
+convenient.
+
+The following text under this heading is retained to give the history of
+this issue.
 
 Because the SOAP interface is still sort of functional (except for
 VO-format queries) as of June 4 2014, I have revised the transition plan
