@@ -12,7 +12,7 @@ Astro::SIMBAD::Client - Fetch astronomical data from SIMBAD 4.
 
 As of release 0.027_01 the SOAP interface is deprecated. The University
 of Strasbourg has announced at
-L<https://cds.u-strasbg.fr/resources.gml?id=soap> that this
+L<https://cds.unistra.fr/resources.gml?id=soap> that this
 interface will not be maintained after April 1 2014, and that 
 B<this interface will be stopped on December 31 2018>.
 
@@ -47,7 +47,7 @@ otherwise SOAP will become unsupported.
 
 This package implements several query interfaces to version 4 of the
 SIMBAD on-line astronomical database, as documented at
-L<http://simbad.u-strasbg.fr/simbad4.htx>. B<This package will not work
+L<https://simbad.unistra.fr/simbad4.htx>. B<This package will not work
 with SIMBAD version 3.> Its primary purpose is to obtain SIMBAD data,
 though some rudimentary parsing functionality also exists.
 
@@ -210,8 +210,8 @@ my %static = (
     post => 1,
     # lc(...) per https://tools.ietf.org/html/rfc3986#section-3.1
     scheme => lc( $ENV{ASTRO_SIMBAD_CLIENT_SCHEME} || 'https' ),
-##    server => 'simbad.u-strasbg.fr',
-    server => $ENV{ASTRO_SIMBAD_CLIENT_SERVER} || 'simbad.u-strasbg.fr',
+##    server => 'simbad.unistra.fr',
+    server => $ENV{ASTRO_SIMBAD_CLIENT_SERVER} || 'simbad.unistra.fr',
     timeout => LWP::UserAgent->new()->timeout(),
     type => 'txt',
     url_args => {},
@@ -962,7 +962,7 @@ it sets the default value of the attribute.
 
     my %server_map = (
 	harvard	=> 'simbad.cfa.harvard.edu',
-	strasbourg	=> 'simbad.u-strasbg.fr',
+	strasbourg	=> 'simbad.unistra.fr',
     );
 
     my %transform = (
@@ -1067,7 +1067,7 @@ is one of:
  sam = query by criteria.
 
 The arguments depend on on the type, and are documented at
-L<http://simbad.u-strasbg.fr/guide/sim-url.htx>. They are
+L<https://simbad.unistra.fr/guide/sim-url.htx>. They are
 specified as name => value. For example:
 
  $simbad->url_query (id =>
@@ -1558,7 +1558,7 @@ Strasbourg shuts down its SOAP server.
 
 This attribute holds the default format for a given query()
 output type. It is specified as a reference to a hash. See
-L<http://simbad.u-strasbg.fr/guide/sim-fscript.htx> for how to specify
+L<https://simbad.unistra.fr/guide/sim-fscript.htx> for how to specify
 formats for each output type. Output type 'script' is used to specify a
 format for the script() method.
 
@@ -1645,12 +1645,12 @@ attribute itself will be retracted.
 =item server
 
 This string attribute specifies the server to be used. As of March 10
-2010, either C<'simbad.u-strasbg.fr'> or C<'simbad.cfa.harvard.edu'> is
+2010, either C<'simbad.unistra.fr'> or C<'simbad.cfa.harvard.edu'> is
 valid. As a convenience, you can specify C<'strasbourg'> or C<harvard>,
 which will be expanded appropriately.
 
 The default is the value of environment variable
-ASTRO_SIMBAD_CLIENT_SERVER, or C<'simbad.u-strasbg.fr'> if the
+ASTRO_SIMBAD_CLIENT_SERVER, or C<'simbad.unistra.fr'> if the
 environment variable is not set.
 
 =item type

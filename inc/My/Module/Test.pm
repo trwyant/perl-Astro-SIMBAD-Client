@@ -69,7 +69,7 @@ sub access {
     my $smb = Astro::SIMBAD::Client->new();
     my $resp;
     foreach my $server ( qw{
-	simbad.u-strasbg.fr
+	simbad.unistra.fr
 	simbad.cfa.harvard.edu
     } ) {
 	$smb->set( server => $server );
