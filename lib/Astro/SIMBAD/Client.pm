@@ -961,8 +961,11 @@ it sets the default value of the attribute.
     );
 
     my %server_map = (
-	harvard	=> 'simbad.cfa.harvard.edu',
+	harvard		=> 'simbad.cfa.harvard.edu',
 	strasbourg	=> 'simbad.unistra.fr',
+	unistra		=> 'simbad.unistra.fr',
+	idia		=> 'simbad.idia.ac.za',
+	sa		=> 'simbad.idia.ac.za',
     );
 
     my %transform = (
@@ -1644,10 +1647,11 @@ attribute itself will be retracted.
 
 =item server
 
-This string attribute specifies the server to be used. As of March 10
-2010, either C<'simbad.unistra.fr'> or C<'simbad.cfa.harvard.edu'> is
-valid. As a convenience, you can specify C<'strasbourg'> or C<harvard>,
-which will be expanded appropriately.
+This string attribute specifies the server to be used. As of November 14
+2026, any of C<'simbad.unistra.fr'>, C<'simbad.cfa.harvard.edu'>, or
+C<'simbad.idia.ac.za'> is valid. As a convenience, you can specify
+C<'strasbourg'>, C<'unistra'>, C<harvard>, C<idia>, or C<sa>, which will
+be expanded appropriately.
 
 The default is the value of environment variable
 ASTRO_SIMBAD_CLIENT_SERVER, or C<'simbad.unistra.fr'> if the

@@ -71,6 +71,7 @@ sub access {
     foreach my $server ( qw{
 	simbad.unistra.fr
 	simbad.cfa.harvard.edu
+	simbad.idia.ac.za
     } ) {
 	$smb->set( server => $server );
 	$resp = $ua->head( $smb->__build_url( 'simbad/' ) );
