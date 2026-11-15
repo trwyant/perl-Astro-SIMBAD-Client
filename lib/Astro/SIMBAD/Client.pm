@@ -102,6 +102,7 @@ use URI::Escape ();
 # use XML::DoubleEncodedEntities;
 # use Astro::SIMBAD::Client::WSQueryInterfaceService;
 
+use constant DEFAULT_SERVER	=> 'simbad.unistra.fr';
 use constant HAVE_DOUBLE_ENCODED	=> do {
     local $@ = undef;
     eval {	## no critic (RequireCheckingReturnValueOfEval)
@@ -211,12 +212,16 @@ my %static = (
     # lc(...) per https://tools.ietf.org/html/rfc3986#section-3.1
     scheme => lc( $ENV{ASTRO_SIMBAD_CLIENT_SCHEME} || 'https' ),
 ##    server => 'simbad.unistra.fr',
-    server => $ENV{ASTRO_SIMBAD_CLIENT_SERVER} || 'simbad.unistra.fr',
+    server => $ENV{ASTRO_SIMBAD_CLIENT_SERVER} || DEFAULT_SERVER,
     timeout => LWP::UserAgent->new()->timeout(),
     type => 'txt',
     url_args => {},
     verbatim => 0,
 );
+
+if ( $static{server} eq 'random' ) {
+    __random_server( $static{server}, DEFAULT_SERVER );
+}
 
 if ( my $msg = _is_scheme_valid(
 	$static{scheme},
@@ -998,8 +1003,16 @@ it sets the default value of the attribute.
 	server	=> sub {
 ##	    my ( $self, $name, $val, $key ) = @_;
 	    my ( undef, undef, $val ) = @_;	# Invocant name and key unused
-	    return ( defined( $val ) && exists $server_map{$val} ) ?
-		$server_map{$val} : $val;
+	    defined $val
+		or return $val;
+	    defined $server_map{$val}
+		and $val = $server_map{$val};
+	    $val eq 'random'
+		or return $val;
+	    my $resp = __random_server( $val );
+	    $resp->is_success()
+		or croak 'Error - No responsive server found';
+	    return $val;
 	}
     );
 
@@ -1409,6 +1422,51 @@ eod
     return wantarray ? ($pkg, $code) : $pkg;
 }
 
+#	my $resp = __random_server( $server, $default );
+#
+#	Select a random server, which must be responsive. The return is
+#	an HTTP::Response object. If it represents a successful
+#	response, header 'x-simbad-server' will be set to the selected
+#	server.
+#
+#	The arguments are optional.
+#
+#	$server must be an lvalue, which will be assigned the selected
+#	server if one is found.
+#
+#	If $default is specified, $server will be assigned $default if
+#	no responsive server is found.
+#
+#	We **MUST** use $_[0] rather than an unpacked version, because
+#	@_ is aliased to the actual arguments, and we want to modify the
+#	first one.
+
+sub __random_server {	## no critic (RequireArgUnpacking)
+    my $ua = LWP::UserAgent->new(
+	timeout	=> 10,
+    );
+    my $smb = __PACKAGE__->new();
+    my @known_servers = qw{
+	simbad.unistra.fr
+	simbad.cfa.harvard.edu
+	simbad.idia.ac.za
+    };
+    my $resp;
+    while ( @known_servers ) {
+	my $inx = int rand scalar @known_servers;
+	my $server = splice @known_servers, $inx, 1;
+	$smb->set( server => $server );
+	$resp = $ua->head( $smb->__build_url( 'simbad/' ) );
+	$resp->is_success()
+	    or next;
+	$resp->header( 'x-simbad-server', $server );
+	$_[0] = $server if @_;
+	return $resp;
+    }
+    $_[0] = $_[1] if @_ > 1;
+    return $resp;
+}
+
 #	my $resp = $self->_retrieve( $fragment, \%args );
 #
 #	Build a URL from the contents of the 'scheme' and 'server'
@@ -1651,7 +1709,8 @@ This string attribute specifies the server to be used. As of November 14
 2026, any of C<'simbad.unistra.fr'>, C<'simbad.cfa.harvard.edu'>, or
 C<'simbad.idia.ac.za'> is valid. As a convenience, you can specify
 C<'strasbourg'>, C<'unistra'>, C<harvard>, C<idia>, or C<sa>, which will
-be expanded appropriately.
+be expanded appropriately. You can also specify C<random>, which selects
+a random responsive server.
 
 The default is the value of environment variable
 ASTRO_SIMBAD_CLIENT_SERVER, or C<'simbad.unistra.fr'> if the
