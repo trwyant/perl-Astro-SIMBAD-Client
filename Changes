@@ -1,4 +1,4 @@
-0.050_01	2026-11-15	T. R. Wyant
+0.051		2026-11-22	T. R. Wyant
     Resume deprecation of SOAP. It has not worked for years now.
 
     Add pseudo-server 'random', which picks a random responsive server,
